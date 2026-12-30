@@ -19,7 +19,7 @@ function prepareURL(location) {
 
     url.searchParams.set("unitGroup", "metric");
     url.searchParams.set("contentType", "json");
-    url.searchParams.set("include", "current,hours,days");
+    url.searchParams.set("include", "current");
 
     return url;
 }

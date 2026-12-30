@@ -4,3 +4,14 @@ import "./styles/styles.css";
 
 
 // Main:
+import { requestData } from "./modules/weatherAPI.js";
+
+requestData("berlin").then(
+    data => {
+        console.log(data);
+    }
+).catch(
+    error => {
+        console.log(error);
+    }
+);
