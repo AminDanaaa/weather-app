@@ -5,10 +5,11 @@ import "./styles/styles.css";
 
 // Main:
 import { requestData } from "./modules/weatherAPI.js";
+import { processWeatherData } from "./modules/weatherData.js";
 
 requestData("berlin").then(
     data => {
-        console.log(data);
+        console.log(processWeatherData(data));
     }
 ).catch(
     error => {
