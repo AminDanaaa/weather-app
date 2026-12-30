@@ -1,4 +1,4 @@
-import { weatherAPIError } from "./weatherAPIError.js";
+import { WeatherAPIError } from "./WeatherAPIError.js";
 
 const BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
 
@@ -27,26 +27,26 @@ function prepareURL(location) {
 function responseStatusHandler(status) {
     switch (status) {
         case 400:
-            throw new weatherAPIError("Invalid location or request.", status);
+            throw new WeatherAPIError("Invalid location or request.", status);
 
         case 401:
-            throw new weatherAPIError("Invalid API key.", status);
+            throw new WeatherAPIError("Invalid API key.", status);
 
         case 403:
-            throw new weatherAPIError("Weather API access denied.", status);
+            throw new WeatherAPIError("Weather API access denied.", status);
 
         case 404:
-            throw new weatherAPIError("Weather resource not found.", status);
+            throw new WeatherAPIError("Weather resource not found.", status);
 
         case 408:
-            throw new weatherAPIError("Weather API request timed out.", status);
+            throw new WeatherAPIError("Weather API request timed out.", status);
 
         case 429:
-            throw new weatherAPIError("Too many requests. Try again later.", status);
+            throw new WeatherAPIError("Too many requests. Try again later.", status);
 
         default:
             if (status >= 500) {
-                throw new weatherAPIError("Weather service is temporarily unavailable.", status);
+                throw new WeatherAPIError("Weather service is temporarily unavailable.", status);
             }
 
             throw new Error(`Weather API error: HTTP ${status}`);

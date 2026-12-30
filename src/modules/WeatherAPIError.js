@@ -1,4 +1,4 @@
-class weatherAPIError extends Error {
+class WeatherAPIError extends Error {
     constructor(message, status) {
         super(message);
 
@@ -7,4 +7,4 @@ class weatherAPIError extends Error {
     }
 }
 
-export { weatherAPIError };
+export { WeatherAPIError };
