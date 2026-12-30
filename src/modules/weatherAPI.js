@@ -1,9 +1,14 @@
+const BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
+
 function prepareURL(location) {
     const url = new URL(
-        `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${encodeURIComponent(location)}`
+        `${BASE_URL}/${encodeURIComponent(location)}`
     );
-    url.searchParams.append("unitGroup", "metric");
-    url.searchParams.append("contentType", "json");
+
+    url.searchParams.set("unitGroup", "metric");
+    url.searchParams.set("contentType", "json");
+    url.searchParams.set("include", "current,hours,days");
+    
     return url;
 }
 
