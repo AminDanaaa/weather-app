@@ -1,5 +1,13 @@
 const BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
 
+function validateLocation(location) {
+    if (typeof location !== "string" || !location.trim()) {
+        throw new TypeError("A valid location is required.");
+    }
+
+    return location.trim();
+}
+
 function prepareURL(location) {
     const url = new URL(
         `${BASE_URL}/${encodeURIComponent(location)}`
@@ -8,7 +16,7 @@ function prepareURL(location) {
     url.searchParams.set("unitGroup", "metric");
     url.searchParams.set("contentType", "json");
     url.searchParams.set("include", "current,hours,days");
-    
+
     return url;
 }
 
