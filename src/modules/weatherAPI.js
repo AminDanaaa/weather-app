@@ -1,5 +1,7 @@
 const BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
 
+const REQUEST_TIMEOUT = 10_000;
+
 function validateLocation(location) {
     if (typeof location !== "string" || !location.trim()) {
         throw new TypeError("A valid location is required.");
@@ -36,14 +38,30 @@ function responseStatusHandler(status) {
 async function requestData(location) {
     const validLocation = validateLocation(location);
     const url = prepareURL(validLocation);
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), REQUEST_TIMEOUT
+    );
+
     try {
-        const response = await fetch(url);
+        const response = await fetch(url, {
+            signal: controller.signal
+        });
+
         if (!response.ok) {
             responseStatusHandler(response.status);
         }
+
         return await response.json();
-    } catch (err) {
-        console.log(err);
+
+    } catch (error) {
+        if (error.name === "AbortError") {
+            throw new Error("Weather request timed out.");
+        }
+        
+    } finally {
+        clearTimeout(timeout);
     }
 }
 
