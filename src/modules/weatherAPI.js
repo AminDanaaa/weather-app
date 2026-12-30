@@ -25,13 +25,29 @@ function prepareURL(location) {
 function responseStatusHandler(status) {
     switch (status) {
         case 400:
-            const error = new Error(`Could not find weather data for the requested location.`);
-            error.isInputError = true;
-            throw error;
+            throw new Error("Invalid location or request.");
+
+        case 401:
+            throw new Error("Invalid API key.");
+
+        case 403:
+            throw new Error("Weather API access denied.");
+
+        case 404:
+            throw new Error("Weather resource not found.");
+
+        case 408:
+            throw new Error("Weather API request timed out.");
+
         case 429:
-            throw new Error(`Too many requests. Please try again later.`);
+            throw new Error("Too many requests. Try again later.");
+
         default:
-            throw new Error(`Weather service error: HTTP ${status}`);
+            if (status >= 500) {
+                throw new Error("Weather service is temporarily unavailable.");
+            }
+
+            throw new Error(`Weather API error: HTTP ${status}`);
     }
 }
 
@@ -59,7 +75,7 @@ async function requestData(location) {
         if (error.name === "AbortError") {
             throw new Error("Weather request timed out.");
         }
-        
+
     } finally {
         clearTimeout(timeout);
     }
