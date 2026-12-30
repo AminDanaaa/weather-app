@@ -1,4 +1,4 @@
-import { WeatherAPIError } from "./WeatherAPIError.js";
+import { WeatherAPIError } from "./classes/WeatherAPIError.js";
 
 const BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
 
@@ -49,7 +49,7 @@ function responseStatusHandler(status) {
                 throw new WeatherAPIError("Weather service is temporarily unavailable.", status);
             }
 
-            throw new Error(`Weather API error: HTTP ${status}`);
+            throw new WeatherAPIError(`Weather API error: HTTP ${status}`, status);
     }
 }
 
