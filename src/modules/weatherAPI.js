@@ -34,7 +34,8 @@ function responseStatusHandler(status) {
 }
 
 async function requestData(location) {
-    const url = prepareURL(location);
+    const validLocation = validateLocation(location);
+    const url = prepareURL(validLocation);
     try {
         const response = await fetch(url);
         if (!response.ok) {
