@@ -75,7 +75,7 @@ async function requestData(location) {
 
     } catch (error) {
         if (error.name === "AbortError") {
-            throw new Error("Weather request timed out.");
+            throw new WeatherAPIError("Weather request timed out.", null);
         }
 
         throw error;
