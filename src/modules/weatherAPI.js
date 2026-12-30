@@ -76,6 +76,8 @@ async function requestData(location) {
             throw new Error("Weather request timed out.");
         }
 
+        throw error;
+
     } finally {
         clearTimeout(timeout);
     }
